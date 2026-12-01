@@ -10,8 +10,13 @@ import os
 
 BIO = "Professional floor-licker seeks human who won't judge me for eating socks, getting stuck under the couch, and always coming home to my dock."
 
-# The gate allows 1 to 160 characters; refuse to write an entry that breaks it.
-assert 1 <= len(BIO) <= 160, f"bio is {len(BIO)} chars, gate allows 1-160"
+def check_gate(text, limit):
+    """Refuse an entry the gate would reject: not UTF-8 text of 1..limit chars."""
+    if not 1 <= len(text) <= limit or not text.strip():
+        raise ValueError(f"entry is {len(text)} chars, gate allows 1-{limit}")
+
+
+check_gate(BIO, 160)
 
 
 def main():
